@@ -1,17 +1,17 @@
 filegroup {
-    name: "libboot_control_qti_src",
+    name: "hanoip_libboot_control_qti_src",
     srcs: ["libboot_control_qti.cpp"],
 }
 
 cc_library_headers {
-    name: "libboot_control_qti_headers",
+    name: "hanoip_libboot_control_qti_headers",
     vendor: true,
     recovery_available: true,
     export_include_dirs: ["."],
 }
 
 cc_defaults {
-    name: "libboot_control_qti_defaults",
+    name: "hanoip_libboot_control_qti_defaults",
     vendor: true,
     recovery_available: true,
     shared_libs: [
@@ -32,7 +32,7 @@ cc_defaults {
         "-Werror",
     ],
     srcs: [
-        ":libboot_control_qti_src",
+        ":hanoip_libboot_control_qti_src",
     ],
-    header_libs: ["libboot_control_qti_headers"],
+    header_libs: ["hanoip_libboot_control_qti_headers"],
 }

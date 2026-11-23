@@ -1,0 +1,4 @@
+# Large proprietary APKs and speech models excluded from GitHub (>100MB limit)
+motcamera/prebuilt/
+pixel9_gboard/Gboard/LatinIMEGooglePrebuilt.apk
+pixel9_gboard/Gboard/usr/

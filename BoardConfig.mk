@@ -211,8 +211,8 @@ VENDOR_SECURITY_PATCH := 2023-07-01
 # SELinux
 TARGET_SEPOLICY_DIR := msmsteppe
 include device/qcom/sepolicy_vndr/SEPolicy.mk
-include device/lineage/sepolicy/libion/sepolicy.mk
-include device/lineage/sepolicy/libperfmgr/sepolicy.mk
+include device/voltage/sepolicy/libion/sepolicy.mk
+include device/voltage/sepolicy/libperfmgr/sepolicy.mk
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 
@@ -237,3 +237,10 @@ WIFI_HIDL_FEATURE_DUAL_INTERFACE := true
 WIFI_HIDL_UNIFIED_SUPPLICANT_SERVICE_RC_ENTRY := true
 WPA_SUPPLICANT_VERSION := VER_0_8_X
 
+
+# Prebuilt WabiSabi v21 Ultimate (LZ4 + Neutron Clang 24 Wi-Fi 5 + Ilitek v3 Ghost Touch Fix + KSU Next)
+TARGET_FORCE_PREBUILT_KERNEL := true
+TARGET_PREBUILT_KERNEL := device/motorola/hanoip/prebuilt/Image.gz
+BOARD_PREBUILT_DTBIMAGE_DIR := device/motorola/hanoip/prebuilt/dtb
+BOARD_PREBUILT_DTBOIMAGE := device/motorola/hanoip/prebuilt/dtbo.img
+BOARD_VENDOR_KERNEL_MODULES +=     device/motorola/hanoip/prebuilt/modules/fpc1020_mmi.ko     device/motorola/hanoip/prebuilt/modules/fpsensor_spi_tee.ko

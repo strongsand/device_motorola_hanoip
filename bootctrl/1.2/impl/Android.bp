@@ -1,18 +1,18 @@
 filegroup {
-    name: "android.hardware.boot@1.2-impl-qti_src",
+    name: "hanoip_boot_control_1_2_impl_qti_src",
     srcs: ["BootControl.cpp"],
 }
 
 cc_defaults {
-    name: "android.hardware.boot@1.2-impl-qti_defaults",
+    name: "hanoip_boot_control_1_2_impl_qti_defaults",
     defaults: [
         "hidl_defaults",
-        "libboot_control_qti_defaults",
+        "hanoip_libboot_control_qti_defaults",
     ],
     relative_install_path: "hw",
     vendor: true,
     recovery_available: true,
-    srcs: [":android.hardware.boot@1.2-impl-qti_src"],
+    srcs: [":hanoip_boot_control_1_2_impl_qti_src"],
     shared_libs: [
         "liblog",
         "libhidlbase",
