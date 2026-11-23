@@ -132,8 +132,8 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
 PRODUCT_PROPERTY_OVERRIDES += \
     persist.vendor.camera.expose.aux=1 \
     persist.vendor.camera.physical.num=5 \
-    persist.vendor.camera.privapp.list=org.lineageos.aperture \
-    vendor.camera.aux.packagelist=org.lineageos.aperture
+    persist.vendor.camera.privapp.list=org.lineageos.aperture,com.motorola.camera3 \
+    vendor.camera.aux.packagelist=org.lineageos.aperture,com.motorola.camera3
 
 # Chipset
 PRODUCT_PROPERTY_OVERRIDES += \
@@ -245,15 +245,15 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 # LMKd
 PRODUCT_PRODUCT_PROPERTIES += \
-    ro.lmk.thrashing_limit=200 \
+    ro.lmk.thrashing_limit=500 \
     ro.lmk.swap_free_low_percentage=10 \
-    ro.lmk.psi_partial_stall_ms=120 \
+    ro.lmk.psi_partial_stall_ms=250 \
     ro.lmk.swap_util_max=100 \
     ro.lmk.threshold_decay=30 \
-    ro.lmk.thrashing_limit_decay=50 \
-    ro.lmk.critical_upgrade=true \
-    ro.lmk.upgrade_pressure=40 \
-    ro.lmk.downgrade_pressure=60
+    ro.lmk.thrashing_limit_decay=25 \
+    ro.lmk.critical_upgrade=false \
+    ro.lmk.upgrade_pressure=85 \
+    ro.lmk.downgrade_pressure=90
 
 # Logs
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
@@ -354,7 +354,7 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
     ro.surface_flinger.has_wide_color_display=true \
     ro.surface_flinger.has_HDR_display=true \
-    ro.surface_flinger.supports_background_blur=1 \
+    ro.surface_flinger.supports_background_blur=0 \
     ro.surface_flinger.use_color_management=true \
     ro.surface_flinger.wcg_composition_dataspace=143261696 \
     ro.surface_flinger.protected_contents=true \
@@ -379,7 +379,7 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
 
 # SystemUI
 PRODUCT_PRODUCT_PROPERTIES += \
-    persist.sysui.disableBlur=false
+    persist.sysui.disableBlur=true
 
 # USB
 PRODUCT_PROPERTY_OVERRIDES += \
@@ -412,3 +412,6 @@ PRODUCT_PROPERTY_OVERRIDES += \
 # zRAM
 PRODUCT_VENDOR_PROPERTIES += \
     ro.zram.mark_idle_delay_mins=60
+
+# VoltageOS hanoip Smoothness & RAM Retention
+PRODUCT_PRODUCT_PROPERTIES +=     ro.custom.blur.enable=false     persist.sys.fw.bg_apps_limit=64
