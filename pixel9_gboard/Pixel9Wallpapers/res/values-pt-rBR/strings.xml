@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="collection_title">Pixel 9 · Swirling Petals</string>
+    <string name="obsidian_dark">Obsidiana (escuro)</string>
+    <string name="obsidian_light">Obsidiana (claro)</string>
+    <string name="hazel_dark">Avelã (escuro)</string>
+    <string name="hazel_light">Avelã (claro)</string>
+    <string name="porcelain_dark">Porcelana (escuro)</string>
+    <string name="porcelain_light">Porcelana (claro)</string>
+    <string name="rose_dark">Rosa (escuro)</string>
+    <string name="rose_light">Rosa (claro)</string>
+</resources>

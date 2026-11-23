@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wallpapers>
+    <category id="pixel9_swirling_petals" title="@string/collection_title" featured="obsidian_dark">
+        <static-wallpaper id="obsidian_dark" src="@drawable/obsidian_dark" title="@string/obsidian_dark" />
+        <static-wallpaper id="obsidian_light" src="@drawable/obsidian_light" title="@string/obsidian_light" />
+        <static-wallpaper id="hazel_dark" src="@drawable/hazel_dark" title="@string/hazel_dark" />
+        <static-wallpaper id="hazel_light" src="@drawable/hazel_light" title="@string/hazel_light" />
+        <static-wallpaper id="porcelain_dark" src="@drawable/porcelain_dark" title="@string/porcelain_dark" />
+        <static-wallpaper id="porcelain_light" src="@drawable/porcelain_light" title="@string/porcelain_light" />
+        <static-wallpaper id="rose_dark" src="@drawable/rose_dark" title="@string/rose_dark" />
+        <static-wallpaper id="rose_light" src="@drawable/rose_light" title="@string/rose_light" />
+    </category>
+</wallpapers>

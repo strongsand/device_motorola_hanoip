@@ -409,7 +409,7 @@ PRODUCT_SOONG_NAMESPACES += \
 	$(LOCAL_PATH) \
     hardware/google/interfaces \
     hardware/google/pixel/power-libperfmgr \
-    hardware/lineage/interfaces/power-libperfmgr \
+    hardware/voltage/interfaces/power-libperfmgr \
     hardware/motorola \
     hardware/qcom-caf/common/libqti-perfd-client
 
@@ -492,3 +492,9 @@ PRODUCT_PACKAGES += \
     firmware_WCNSS_qcom_cfg.ini_symlink
 
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
+
+# Moto Camera 4
+$(call inherit-product, device/motorola/hanoip/motcamera/motcamera.mk)
+
+# Pixel 9 Wallpapers & Gboard
+$(call inherit-product, device/motorola/hanoip/pixel9_gboard/pixel9_gboard.mk)

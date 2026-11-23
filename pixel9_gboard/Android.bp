@@ -1,0 +1,85 @@
+android_app_import {
+    name: "LatinIMEGooglePrebuilt",
+    apk: "Gboard/LatinIMEGooglePrebuilt.apk",
+    presigned: true,
+    preprocessed: true,
+    product_specific: true,
+    privileged: true,
+    overrides: ["LatinIME"],
+    optional_uses_libs: [
+        "androidx.window.extensions",
+        "androidx.window.sidecar",
+    ],
+    dex_preopt: {
+        enabled: false,
+    },
+    required: [
+        "Pixel9GboardPrivappPermissions",
+        "Pixel9GboardLanguageModels",
+    ],
+}
+
+prebuilt_etc {
+    name: "Pixel9GboardPrivappPermissions",
+    product_specific: true,
+    src: "Gboard/permissions/privapp-permissions-pixel9-gboard.xml",
+    filename_from_src: true,
+    relative_install_path: "permissions",
+}
+
+// The reference hanoip product already supplies both byte-identical libraries.
+cc_prebuilt_library_shared {
+    name: "Pixel9GboardLegacyJni",
+    enabled: select(soong_config_variable("pixel9_gboard", "install_legacy_jni"), {
+        true: true,
+        default: false,
+    }),
+    stem: "libjni_latinimegoogle",
+    product_specific: true,
+    compile_multilib: "both",
+    sdk_version: "current",
+    stl: "none",
+    shared_libs: ["libstdc++"],
+    strip: {
+        none: true,
+    },
+    arch: {
+        arm: {
+            srcs: ["Gboard/jni/arm/libjni_latinimegoogle.so"],
+        },
+        arm64: {
+            srcs: ["Gboard/jni/arm64/libjni_latinimegoogle.so"],
+        },
+    },
+}
+
+prebuilt_usr_share {
+    name: "Pixel9GboardLanguageModels",
+    product_specific: true,
+    srcs: ["Gboard/usr/share/ime/google/d3_lms/*"],
+    relative_install_path: "ime/google/d3_lms",
+}
+
+
+
+
+
+
+
+
+runtime_resource_overlay {
+    name: "DefaultWallpaperOverlay",
+    product_specific: true,
+    sdk_version: "current",
+    manifest: "DefaultWallpaperOverlay/AndroidManifest.xml",
+    resource_dirs: ["DefaultWallpaperOverlay/res"],
+}
+
+android_app {
+    name: "Pixel9Wallpapers",
+    product_specific: true,
+    sdk_version: "current",
+    manifest: "Pixel9Wallpapers/AndroidManifest.xml",
+    resource_dirs: ["Pixel9Wallpapers/res"],
+    srcs: ["Pixel9Wallpapers/src/**/*.java"],
+}
