@@ -396,12 +396,11 @@ service vendor.contexthub-hal-1-0 /vendor/bin/hw/android.hardware.contexthub@1.0
     disabled
 
 on property:sys.boot_completed=1
-    # Adreno 618 GPU wake-up & active floor (still slumbers at 0 MHz when idle)
-    write /sys/class/kgsl/kgsl-3d0/default_pwrlevel 3
-    write /sys/class/kgsl/kgsl-3d0/min_pwrlevel 5
-    write /sys/class/kgsl/kgsl-3d0/devfreq/min_freq 267000000
+    # Adreno 618 GPU idle-friendly defaults (allows downclock to 140 MHz & slumber at 0 MHz)
+    write /sys/class/kgsl/kgsl-3d0/default_pwrlevel 6
+    write /sys/class/kgsl/kgsl-3d0/min_pwrlevel 7
 
-    # Schedutil anti-jank tuning (40ms hold across frames + hispeed + iowait boost)
+    # Schedutil tuning (40ms hold across frames + hispeed + iowait boost)
     write /sys/devices/system/cpu/cpufreq/policy0/schedutil/down_rate_limit_us 40000
     write /sys/devices/system/cpu/cpufreq/policy0/schedutil/hispeed_load 80
     write /sys/devices/system/cpu/cpufreq/policy0/schedutil/hispeed_freq 1248000
@@ -411,10 +410,10 @@ on property:sys.boot_completed=1
     write /sys/devices/system/cpu/cpufreq/policy6/schedutil/hispeed_freq 1555200
     write /sys/devices/system/cpu/cpufreq/policy6/schedutil/iowait_boost_enable 1
 
-    # VM headroom & ZRAM LZ4 swapping
+    # VM headroom & balanced ZRAM LZ4 swapping
     write /proc/sys/vm/min_free_kbytes 65536
     write /proc/sys/vm/watermark_scale_factor 15
     write /proc/sys/vm/vfs_cache_pressure 150
-    write /proc/sys/vm/swappiness 180
-    write /proc/sys/vm/direct_swappiness 180
+    write /proc/sys/vm/swappiness 120
+    write /proc/sys/vm/direct_swappiness 120
     write /proc/sys/vm/page-cluster 0

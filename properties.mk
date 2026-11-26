@@ -245,11 +245,10 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 # LMKd
 PRODUCT_PRODUCT_PROPERTIES += \
-    ro.lmk.thrashing_limit=500 \
+    ro.lmk.thrashing_limit=200 \
     ro.lmk.swap_free_low_percentage=10 \
     ro.lmk.psi_partial_stall_ms=250 \
     ro.lmk.swap_util_max=100 \
-    ro.lmk.threshold_decay=30 \
     ro.lmk.thrashing_limit_decay=25 \
     ro.lmk.critical_upgrade=false \
     ro.lmk.upgrade_pressure=85 \
@@ -413,5 +412,6 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_VENDOR_PROPERTIES += \
     ro.zram.mark_idle_delay_mins=60
 
-# VoltageOS hanoip Smoothness & RAM Retention
-PRODUCT_PRODUCT_PROPERTIES +=     ro.custom.blur.enable=false     persist.sys.fw.bg_apps_limit=64
+# VoltageOS hanoip blur override
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.custom.blur.enable=false

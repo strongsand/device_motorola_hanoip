@@ -127,10 +127,6 @@ on property:vendor.setup.power=1
     write /proc/sys/kernel/sched_downmigrate 65
     write /proc/sys/kernel/sched_energy_aware 1
 
-    # Schedutil rate limits & iowait boost
-    write /sys/devices/system/cpu/cpu0/cpufreq/schedutil/iowait_boost_enable 0
-    write /sys/devices/system/cpu/cpu6/cpufreq/schedutil/iowait_boost_enable 0
-
     # Enable bus-dcvs
     write /sys/devices/platform/soc/soc:qcom,cpu-cpu-llcc-bw/devfreq/soc:qcom,cpu-cpu-llcc-bw/governor bw_hwmon
     write /sys/devices/platform/soc/soc:qcom,cpu-cpu-llcc-bw/devfreq/soc:qcom,cpu-cpu-llcc-bw/polling_interval 50
@@ -226,9 +222,6 @@ on property:vendor.setup.power=1
 on boot
     # Enable console_suspend to allow deep sleep
     write /sys/module/printk/parameters/console_suspend Y
-
-    # Enable suspend to idle mode to reduce latency during suspend/resume
-    write /sys/power/mem_sleep "s2idle"
 
 on property:sys.boot_completed=1
     write /sys/module/printk/parameters/console_suspend Y
