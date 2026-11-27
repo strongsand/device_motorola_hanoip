@@ -195,14 +195,17 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
 
 # Graphics
 PRODUCT_PROPERTY_OVERRIDES += \
+    debug.renderengine.backend=skiaglthreaded \
     debug.renderengine.blur_algorithm=kawase_darkmoon \
-    debug.sf.auto_latch_unsignaled=0 \
+    debug.sf.auto_latch_unsignaled=1 \
+    debug.sf.disable_backpressure=1 \
     persist.sys.sf.color_saturation=1.0 \
     persist.sys.sf.native_mode=1 \
     persist.sys.sf.force_brightness_capability=1 \
     debug.sf.enable_adpf_cpu_hint=true \
-    debug.sf.enable_gl_backpressure=1 \
+    debug.sf.enable_gl_backpressure=0 \
     debug.sf.latch_unsignaled=1 \
+    debug.sf.predict_hwc_composition_strategy=1 \
     ro.opengles.version=196610 \
     ro.gfx.driver.1=com.qualcomm.qti.gpudrivers.sm6150.api30 \
     vendor.display.enable_default_color_mode=1 \
@@ -218,6 +221,7 @@ PRODUCT_PRODUCT_PROPERTIES += \
 # HWUI
 PRODUCT_PROPERTY_OVERRIDES += \
     debug.hwui.use_hint_manager=true \
+    debug.hwui.use_triple_buffering=true \
     debug.hwui.target_cpu_time_percent=30
 
 # IMS
@@ -245,9 +249,9 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 # LMKd
 PRODUCT_PRODUCT_PROPERTIES += \
-    ro.lmk.thrashing_limit=200 \
+    ro.lmk.thrashing_limit=100 \
     ro.lmk.swap_free_low_percentage=10 \
-    ro.lmk.psi_partial_stall_ms=250 \
+    ro.lmk.psi_partial_stall_ms=100 \
     ro.lmk.swap_util_max=100 \
     ro.lmk.thrashing_limit_decay=25 \
     ro.lmk.critical_upgrade=false \
@@ -362,12 +366,12 @@ PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
 
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
     debug.sf.use_phase_offsets_as_durations=1 \
-    debug.sf.late.sf.duration=10500000 \
-    debug.sf.late.app.duration=20500000 \
-    debug.sf.early.sf.duration=21000000 \
-    debug.sf.early.app.duration=16500000 \
-    debug.sf.earlyGl.sf.duration=13500000 \
-    debug.sf.earlyGl.app.duration=21000000
+    debug.sf.late.sf.duration=10333333 \
+    debug.sf.late.app.duration=13666666 \
+    debug.sf.early.sf.duration=12333333 \
+    debug.sf.early.app.duration=11666666 \
+    debug.sf.earlyGl.sf.duration=10333333 \
+    debug.sf.earlyGl.app.duration=13666666
 
 # Sensor
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
