@@ -186,7 +186,7 @@
       "Path": "/dev/cpu_dma_latency",
       "Values": [
         "43",
-        "64"
+        "-1"
       ],
       "HoldFd": true
     },
@@ -449,22 +449,10 @@
       "Value": "4"
     },
     {
-      "PowerHint": "EXPENSIVE_RENDERING",
-      "Node": "GPUMaxFreq",
-      "Duration": 0,
-      "Value": "0"
-    },
-    {
       "PowerHint": "GAME",
       "Node": "GPUMinFreq",
       "Duration": 0,
       "Value": "4"
-    },
-    {
-      "PowerHint": "GAME",
-      "Node": "GPUMaxFreq",
-      "Duration": 0,
-      "Value": "0"
     },
     {
       "PowerHint": "GAME",

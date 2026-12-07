@@ -204,7 +204,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
     persist.sys.sf.force_brightness_capability=1 \
     debug.sf.enable_adpf_cpu_hint=true \
     debug.sf.enable_gl_backpressure=0 \
-    debug.sf.latch_unsignaled=1 \
+    debug.sf.latch_unsignaled=0 \
     debug.sf.predict_hwc_composition_strategy=1 \
     ro.opengles.version=196610 \
     ro.gfx.driver.1=com.qualcomm.qti.gpudrivers.sm6150.api30 \
@@ -221,7 +221,6 @@ PRODUCT_PRODUCT_PROPERTIES += \
 # HWUI
 PRODUCT_PROPERTY_OVERRIDES += \
     debug.hwui.use_hint_manager=true \
-    debug.hwui.use_triple_buffering=true \
     debug.hwui.target_cpu_time_percent=30
 
 # IMS
