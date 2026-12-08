@@ -17,5 +17,5 @@
 
 <resources>
     <!-- Whether to enable background and window blur across the entire launcher -->
-    <bool name="config_enableLauncherBlur">false</bool>
+    <bool name="config_enableLauncherBlur">true</bool>
 </resources>

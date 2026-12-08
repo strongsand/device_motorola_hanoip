@@ -356,7 +356,8 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
     ro.surface_flinger.has_wide_color_display=true \
     ro.surface_flinger.has_HDR_display=true \
-    ro.surface_flinger.supports_background_blur=0 \
+    ro.surface_flinger.supports_background_blur=1 \
+    ro.sf.blurs_are_expensive=1 \
     ro.surface_flinger.use_color_management=true \
     ro.surface_flinger.wcg_composition_dataspace=143261696 \
     ro.surface_flinger.protected_contents=true \
@@ -381,7 +382,7 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
 
 # SystemUI
 PRODUCT_PRODUCT_PROPERTIES += \
-    persist.sysui.disableBlur=true
+    persist.sysui.disableBlur=false
 
 # USB
 PRODUCT_PROPERTY_OVERRIDES += \
@@ -417,4 +418,4 @@ PRODUCT_VENDOR_PROPERTIES += \
 
 # VoltageOS hanoip blur override
 PRODUCT_PRODUCT_PROPERTIES += \
-    ro.custom.blur.enable=false
+    ro.custom.blur.enable=true
