@@ -399,6 +399,7 @@ on property:sys.boot_completed=1
     # Adreno 618 GPU idle-friendly defaults (allows downclock to 140 MHz & slumber at 0 MHz)
     write /sys/class/kgsl/kgsl-3d0/default_pwrlevel 6
     write /sys/class/kgsl/kgsl-3d0/min_pwrlevel 7
+    write /sys/class/kgsl/kgsl-3d0/force_no_nap 0
 
     # Schedutil tuning (40ms hold across frames + hispeed + iowait boost)
     write /sys/devices/system/cpu/cpufreq/policy0/schedutil/down_rate_limit_us 40000
