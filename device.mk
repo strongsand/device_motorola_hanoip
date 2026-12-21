@@ -520,4 +520,3 @@ PRODUCT_PACKAGES += \
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 
 # Pixel 9 Wallpapers & Gboard
-$(call inherit-product, device/motorola/hanoip/pixel9_gboard/pixel9_gboard.mk)
